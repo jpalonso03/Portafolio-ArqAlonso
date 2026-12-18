@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { UI_STRINGS } from '../data/uiStrings';
 import { BookSpread, Language } from '../types/portfolio';
+import { assetUrl } from '../utils/responsiveImage';
 import { ResponsivePicture } from './ResponsivePicture';
 
 interface OverviewModalProps {
@@ -24,10 +25,10 @@ interface ProjectGroup {
 }
 
 const PROJECT_HERO_PHOTOS: Record<string, string> = {
-  '01': '/assets/book/proj_01.jpg',
-  '02': '/assets/book/proj_02.jpg',
-  '03': '/assets/book/proj_03.jpg',
-  '04': '/assets/book/proj_04.jpg',
+  '01': assetUrl('/assets/book/proj_01.jpg'),
+  '02': assetUrl('/assets/book/proj_02.jpg'),
+  '03': assetUrl('/assets/book/proj_03.jpg'),
+  '04': assetUrl('/assets/book/proj_04.jpg'),
 };
 
 export function OverviewModal({

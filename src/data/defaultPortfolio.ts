@@ -1,9 +1,10 @@
 import { BookSpread } from '../types/portfolio';
+import { assetUrl } from '../utils/responsiveImage';
 
-export const PORTFOLIO_PDF_URL = '/assets/aistudio/PORTAFOLIO-ALONSO_e22d207a.pdf';
-export const PORTFOLIO_PDF_EN_URL = '/assets/PORTFOLIO-ALONSO-EN.pdf';
+export const PORTFOLIO_PDF_URL = assetUrl('/assets/aistudio/PORTAFOLIO-ALONSO_e22d207a.pdf');
+export const PORTFOLIO_PDF_EN_URL = assetUrl('/assets/PORTFOLIO-ALONSO-EN.pdf');
 
-export const PORTFOLIO_SPREADS: BookSpread[] = [
+const RAW_SPREADS: BookSpread[] = [
   {
     id: 'cover',
     isCover: true,
@@ -344,3 +345,14 @@ export const PORTFOLIO_SPREADS: BookSpread[] = [
     fullImage: '/assets/book/s16_full.jpg',
   },
 ];
+
+export const PORTFOLIO_SPREADS: BookSpread[] = RAW_SPREADS.map((spread) => ({
+  ...spread,
+  coverImage: spread.coverImage ? assetUrl(spread.coverImage) : undefined,
+  coverImageEn: spread.coverImageEn ? assetUrl(spread.coverImageEn) : undefined,
+  leftImage: spread.leftImage ? assetUrl(spread.leftImage) : undefined,
+  leftImageEn: spread.leftImageEn ? assetUrl(spread.leftImageEn) : undefined,
+  rightImage: spread.rightImage ? assetUrl(spread.rightImage) : undefined,
+  rightImageEn: spread.rightImageEn ? assetUrl(spread.rightImageEn) : undefined,
+  fullImage: spread.fullImage ? assetUrl(spread.fullImage) : undefined,
+}));

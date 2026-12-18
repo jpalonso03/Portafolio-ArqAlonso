@@ -1,5 +1,6 @@
 import { BookSpread, Language } from '../types/portfolio';
 import {
+  assetUrl,
   ImageVariant,
   isConstrainedConnection,
   pickOptimalImageUrl,
@@ -11,10 +12,10 @@ const inFlight = new Map<string, Promise<void>>();
 const backgroundStartedLangs = new Set<Language>();
 
 export const PROJECT_THUMBNAILS = [
-  '/assets/book/proj_01.jpg',
-  '/assets/book/proj_02.jpg',
-  '/assets/book/proj_03.jpg',
-  '/assets/book/proj_04.jpg',
+  assetUrl('/assets/book/proj_01.jpg'),
+  assetUrl('/assets/book/proj_02.jpg'),
+  assetUrl('/assets/book/proj_03.jpg'),
+  assetUrl('/assets/book/proj_04.jpg'),
 ];
 
 function rememberDecoded(key: string, img: HTMLImageElement): void {

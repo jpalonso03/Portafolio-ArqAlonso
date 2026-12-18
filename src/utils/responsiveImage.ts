@@ -43,8 +43,15 @@ export function isConstrainedConnection(): boolean {
   return conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g';
 }
 
+export function assetUrl(path: string): string {
+  if (!path || /^(?:https?:|data:|blob:)/i.test(path)) return path;
+  const clean = path.replace(/^\/+/, '');
+  const base = import.meta.env.BASE_URL || './';
+  return base.endsWith('/') ? `${base}${clean}` : `${base}/${clean}`;
+}
+
 export function isBookJpgAsset(src?: string): src is string {
-  return Boolean(src && /^\/assets\/book(?:_en)?\/.+\.jpg$/i.test(src));
+  return Boolean(src && /(?:^|\/)assets\/book(?:_en)?\/.+\.jpg$/i.test(src));
 }
 
 export function getResponsiveImageMeta(
