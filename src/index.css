@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --bg-canvas: #F2F1ED;
+    --bg-paper: #FFFFFF;
+    --bg-paper-alt: #FAF9F6;
+    --ink-primary: #111111;
+    --ink-secondary: #595955;
+    --ink-muted: #8C8C86;
+    --hairline: rgba(17, 17, 17, 0.1);
+    --accent-vermilion: #C83E2B;
+  }
+
+  html,
+  body {
+    font-family: var(--font-helvetica);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-helvetica {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.book-perspective {
+  perspective: 2400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Realistic central gutter shadow for open book spreads */
+.book-spine-left {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.05) 3%,
+    rgba(0, 0, 0, 0.015) 8%,
+    rgba(0, 0, 0, 0) 16%
+  );
+}
+
+.book-spine-right {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.04) 3%,
+    rgba(0, 0, 0, 0.01) 8%,
+    rgba(0, 0, 0, 0) 16%
+  );
+}
+
+/* Subtle paper grain overlay */
+.paper-surface {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.015) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Subtle page corner peel effect */
+.corner-peel-right {
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(0, 0, 0, 0.04) 50%,
+    rgba(255, 255, 255, 0.9) 62%,
+    #ebe9e4 100%
+  );
+}
+
+.corner-peel-left {
+  background: linear-gradient(
+    225deg,
+    transparent 50%,
+    rgba(0, 0, 0, 0.04) 50%,
+    rgba(255, 255, 255, 0.9) 62%,
+    #ebe9e4 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-perspective * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
